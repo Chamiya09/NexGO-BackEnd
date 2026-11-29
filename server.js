@@ -28,7 +28,15 @@ initRideSocket(io);
 app.set('io', io);
 
 // ── Express middleware ────────────────────────────────────────────────────────
-app.use(cors({ origin: '*' }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Echo the requesting origin to satisfy credentials: 'include'
+      callback(null, true);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(
   session({
